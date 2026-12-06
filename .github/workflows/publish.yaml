@@ -48,7 +48,8 @@ jobs:
 
           # Check idempotency: skip if already published (unless --force)
           if [[ "${{ inputs.force }}" != "true" ]]; then
-            if crane ls ghcr.io/lioramilbaum/config-connector-helm/config-connector 2>/dev/null | grep -qx "$VERSION"; then
+            if TAGS=$(crane ls ghcr.io/lioramilbaum/config-connector-helm/config-connector 2>/dev/null) \
+                && grep -qxF -- "$VERSION" <<< "$TAGS"; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
               echo "Version $VERSION already published, skipping"
             else
