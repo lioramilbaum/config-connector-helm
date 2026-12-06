@@ -49,6 +49,12 @@ class TestReleaseStep:
         env = _release_steps()[0]["env"]
         assert env["VERSION"] == "${{ needs.resolve-version.outputs.version }}"
 
+    def test_gh_token_env(self):
+        """gh requires GH_TOKEN in the environment; it must be the workflow token."""
+        token = _release_steps()[0]["env"].get("GH_TOKEN", "")
+        assert token
+        assert "github.token" in token or "secrets.GITHUB_TOKEN" in token
+
     def test_runs_after_signing_and_verification(self):
         """Release must only be created after the chart is signed and verified."""
         release_index = steps.index(_release_steps()[0])
