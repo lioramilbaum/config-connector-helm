@@ -106,7 +106,7 @@ jobs:
           sleep 2
 
       - name: Push chart to local registry
-        run: helm push config-connector-*.tgz oci://localhost:5000 --plain-http
+        run: helm push config-connector-*.tgz oci://localhost:5000/charts --plain-http
 
       - name: Install Flux
         run: flux install
@@ -123,7 +123,7 @@ jobs:
             namespace: flux-system
           spec:
             interval: 10m
-            url: oci://registry:5000/config-connector
+            url: oci://registry:5000/charts/config-connector
             ref:
               tag: ${CHART_VERSION}
             insecure: true
